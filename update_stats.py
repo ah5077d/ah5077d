@@ -2,7 +2,8 @@
 
 - 토큰: 환경변수 GH_TOKEN (워크플로에서 STATS_TOKEN 시크릿, 없으면 GITHUB_TOKEN)
 - Repos: 본인 소유 레포 수 {Contributed: 본인 커밋이 있는 레포 수}
-- Commits / Lines: 토큰으로 볼 수 있는 레포의 기본 브랜치에서 본인 커밋만 집계
+- Contributions: 가입 연도부터 올해까지 잔디(contribution calendar) 합계 — Private contributions 설정 시 private 활동 수 포함
+- Lines: 토큰으로 볼 수 있는 레포의 기본 브랜치에서 본인 커밋만 집계
 """
 import json, os, re, sys, urllib.request
 
@@ -25,9 +26,20 @@ def gql(query, variables):
 
 
 def user_info():
-    d = gql("query($login:String!){user(login:$login){id repositories(ownerAffiliations:OWNER){totalCount}}}",
+    d = gql("query($login:String!){user(login:$login){id createdAt repositories(ownerAffiliations:OWNER){totalCount}}}",
             {"login": USER})["user"]
-    return d["id"], d["repositories"]["totalCount"]
+    return d["id"], d["repositories"]["totalCount"], int(d["createdAt"][:4])
+
+
+def contributions(since_year):
+    import datetime
+    q = """query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){
+      contributionsCollection(from:$from,to:$to){contributionCalendar{totalContributions}}}}"""
+    total = 0
+    for year in range(since_year, datetime.date.today().year + 1):
+        d = gql(q, {"login": USER, "from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"})
+        total += d["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+    return total
 
 
 def all_repos():
@@ -69,7 +81,8 @@ def row(y, key, value):
 
 
 def main():
-    author_id, owned = user_info()
+    author_id, owned, since = user_info()
+    contrib = contributions(since)
     commits = add = dele = contributed = 0
     for repo in all_repos():
         try:
@@ -82,14 +95,14 @@ def main():
             commits, add, dele = commits + c, add + a, dele + d
     rows = "\n".join([
         row(530, "Repos", f"{owned} {{Contributed: {contributed}}}"),
-        row(550, "Commits", f"{commits:,}"),
+        row(550, "Contributions", f"{contrib:,}"),
         row(570, "Lines of Code", f"{add - dele:,} ( +{add:,}, -{dele:,} )"),
     ])
     for path in ("light_mode.svg", "dark_mode.svg"):
         s = open(path, encoding="utf-8").read()
         s = re.sub(r"<!--STATS-->.*?<!--/STATS-->", f"<!--STATS-->\n{rows}\n<!--/STATS-->", s, flags=re.S)
         open(path, "w", encoding="utf-8").write(s)
-    print(f"repos={owned} contributed={contributed} commits={commits} +{add} -{dele}")
+    print(f"repos={owned} contributed={contributed} contributions={contrib} commits={commits} +{add} -{dele}")
 
 
 if __name__ == "__main__":
