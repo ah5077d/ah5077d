@@ -1,9 +1,16 @@
-<a href="https://hanna403.tistory.com/">
+<a href="https://ah5077d.github.io/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="dark_mode.svg">
     <img alt="Hanna Shin GitHub profile README" src="light_mode.svg">
   </picture>
 </a>
+
+### Latest Posts
+
+<!-- BLOG-POST-LIST:START -->
+<!-- BLOG-POST-LIST:END -->
+
+[블로그 전체 보기 →](https://ah5077d.github.io/)
 
 ### Projects
 

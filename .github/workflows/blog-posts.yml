@@ -1,0 +1,23 @@
+name: Latest blog posts
+
+on:
+  schedule:
+    - cron: "47 15 * * *"   # 매일 00:47 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://ah5077d.github.io/feed.xml"
+          max_post_count: 5
+          template: "- [$title]($url) <sub>$date</sub>$newline"
+          date_format: "yyyy.mm.dd"
+          commit_message: "chore: update latest blog posts"
