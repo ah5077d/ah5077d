@@ -22,6 +22,7 @@
 |---|---|
 | [**payment-ledger-demo**](https://github.com/ah5077d/payment-ledger-demo) | 출금 예약·확정·해제, 멱등키, 다단계 수수료 분배, 원장 — 동시성까지 실제 MySQL로 검증 |
 | [**gitops-sample**](https://github.com/ah5077d/gitops-sample) | Helm + ArgoCD 배포 구성 — dev 자동 동기화, prod PR 리뷰·수동 동기화 |
+| [**eks-terraform-sample**](https://github.com/ah5077d/eks-terraform-sample) | Terraform 으로 EKS 구축 — VPC · IRSA · 애드온 · ArgoCD, S3 state 잠금, 최소 권한 |
 | [**staking-interest-calc**](https://github.com/ah5077d/staking-interest-calc) | 스테이킹 이자 계산 — 일복리, 시간 단위 적립, 중도 해지 |
 
 <picture>
