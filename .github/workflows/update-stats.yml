@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-stats
+  group: profile-commit
   cancel-in-progress: false
 
 jobs:
@@ -38,4 +38,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add light_mode.svg dark_mode.svg
           git commit -m "chore: update GitHub stats"
+          git pull --rebase origin main   # 다른 워크플로가 먼저 커밋했을 때 대비
           git push
