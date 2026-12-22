@@ -7,11 +7,11 @@
 
 ### Latest Posts
 
-<!-- BLOG-POST-LIST:START -->- [&quot;월 1%&quot;가 계산 방식마다 다른 이유 — 스테이킹 이자 계산](https://ah5077d.github.io/posts/staking-interest-compound/) <sub>2026.12.22</sub>
+<!-- BLOG-POST-LIST:START -->- [Terraform으로 EKS 클러스터 만들기 — 직접 겪은 함정 4가지](https://ah5077d.github.io/posts/eks-terraform/) <sub>2026.12.22</sub>
+- [&quot;월 1%&quot;가 계산 방식마다 다른 이유 — 스테이킹 이자 계산](https://ah5077d.github.io/posts/staking-interest-compound/) <sub>2026.12.22</sub>
 - [Helm + ArgoCD로 &quot;배포 = Git 커밋&quot; 만들기](https://ah5077d.github.io/posts/gitops-argocd-helm/) <sub>2026.12.22</sub>
 - [잔액이 틀어지지 않는 출금 흐름 설계하기](https://ah5077d.github.io/posts/payment-ledger-design/) <sub>2026.12.22</sub>
 - [운영 중인 서비스를 다른 AWS 계정으로 옮기기 — 컷오버 기록](https://ah5077d.github.io/posts/aws-account-migration/) <sub>2026.12.22</sub>
-- [자동 집금&lpar;sweep&rpar;이 조용히 멈췄던 이유 — 가스비 지갑 잔고](https://ah5077d.github.io/posts/sweep-gas-wallet/) <sub>2026.12.22</sub>
 <!-- BLOG-POST-LIST:END -->
 
 [블로그 전체 보기 →](https://ah5077d.github.io/)
